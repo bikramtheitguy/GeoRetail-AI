@@ -3,21 +3,12 @@
 <head>
     
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
-    
-        <script>
-            L_NO_TOUCH = false;
-            L_DISABLE_3D = false;
-        </script>
-    
-    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
-    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
-    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
@@ -25,28 +16,301 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_f7e26bf43e359563ddc691bf32221964 {
+                #map_db88d18a9f6932d2c59f1e398c6951d7 {
                     position: relative;
-                    width: 100.0%;
-                    height: 100.0%;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
                     left: 0.0%;
                     top: 0.0%;
                 }
                 .leaflet-container { font-size: 1rem; }
             </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
         
 </head>
 <body>
     
     
-            <div class="folium-map" id="map_f7e26bf43e359563ddc691bf32221964" ></div>
+            <div class="folium-map" id="map_db88d18a9f6932d2c59f1e398c6951d7" ></div>
         
 </body>
 <script>
     
     
-            var map_f7e26bf43e359563ddc691bf32221964 = L.map(
-                "map_f7e26bf43e359563ddc691bf32221964",
+            var map_db88d18a9f6932d2c59f1e398c6951d7 = L.map(
+                "map_db88d18a9f6932d2c59f1e398c6951d7",
                 {
                     center: [20.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -63,7 +327,7 @@
 
         
     
-            var tile_layer_cd3353fac659798664bc1deb89341168 = L.tileLayer(
+            var tile_layer_5a67f99c185ca7d9c4d5e3f8315177bd = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -80,240 +344,837 @@
             );
         
     
-            tile_layer_cd3353fac659798664bc1deb89341168.addTo(map_f7e26bf43e359563ddc691bf32221964);
+            tile_layer_5a67f99c185ca7d9c4d5e3f8315177bd.addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
         
     
-            var circle_marker_3bc7fb5c84e3c556166706cf4c2ffc41 = L.circleMarker(
+            var circle_marker_4be3787b1f12304403ed19083842f649 = L.circleMarker(
                 [43.73718, 7.42145],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 24.4445846095173, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
         
     
-        var popup_7a2ef3898bbdec3df531c5991b786914 = L.popup({
-  "maxWidth": "100%",
+        var popup_ab5d3bc42b8dedda3563a6f7da11dfd1 = L.popup({
+  "maxWidth": 260,
 });
 
         
             
-                var html_6aaa069704539ca1dc262a65d20ccab9 = $(`<div id="html_6aaa069704539ca1dc262a65d20ccab9" style="width: 100.0%; height: 100.0%;">Monaco (MC)<br>Econ Viability: 0.61<br>Competition: 0.00<br>Score: 0.61</div>`)[0];
-                popup_7a2ef3898bbdec3df531c5991b786914.setContent(html_6aaa069704539ca1dc262a65d20ccab9);
+                var html_cd071c8718a34966988e2fc1b79ab309 = $(`<div id="html_cd071c8718a34966988e2fc1b79ab309" style="width: 100.0%; height: 100.0%;"><b>#1 Monaco (MC)</b><br>Population: 32,965<br>Economic viability: 0.615<br>Stores within 50 km: 0<br>Expansion score: 0.615</div>`)[0];
+                popup_ab5d3bc42b8dedda3563a6f7da11dfd1.setContent(html_cd071c8718a34966988e2fc1b79ab309);
             
         
 
-        circle_marker_3bc7fb5c84e3c556166706cf4c2ffc41.bindPopup(popup_7a2ef3898bbdec3df531c5991b786914)
+        circle_marker_4be3787b1f12304403ed19083842f649.bindPopup(popup_ab5d3bc42b8dedda3563a6f7da11dfd1)
         ;
 
         
     
     
-            var circle_marker_bbfb4a57ec75b7e9fb6131dace98344b = L.circleMarker(
+            var circle_marker_3ed15d60ead2a6a7ed7eec1a99c4d970 = L.circleMarker(
                 [43.73976, 7.42732],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 23.164368151351596, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
         
     
-        var popup_55f97e6c024b7c3de392f558c34057a0 = L.popup({
-  "maxWidth": "100%",
+        var popup_7fb3a40d8b562b550d3190c80607d70b = L.popup({
+  "maxWidth": 260,
 });
 
         
             
-                var html_db5161b042a90fed24415ecf5cab6cb3 = $(`<div id="html_db5161b042a90fed24415ecf5cab6cb3" style="width: 100.0%; height: 100.0%;">Monte-Carlo (MC)<br>Econ Viability: 0.57<br>Competition: 0.00<br>Score: 0.57</div>`)[0];
-                popup_55f97e6c024b7c3de392f558c34057a0.setContent(html_db5161b042a90fed24415ecf5cab6cb3);
+                var html_0b1b3c92d39472f3c6a04f1f5412f97e = $(`<div id="html_0b1b3c92d39472f3c6a04f1f5412f97e" style="width: 100.0%; height: 100.0%;"><b>#2 Monte-Carlo (MC)</b><br>Population: 16,012<br>Economic viability: 0.572<br>Stores within 50 km: 0<br>Expansion score: 0.572</div>`)[0];
+                popup_7fb3a40d8b562b550d3190c80607d70b.setContent(html_0b1b3c92d39472f3c6a04f1f5412f97e);
             
         
 
-        circle_marker_bbfb4a57ec75b7e9fb6131dace98344b.bindPopup(popup_55f97e6c024b7c3de392f558c34057a0)
+        circle_marker_3ed15d60ead2a6a7ed7eec1a99c4d970.bindPopup(popup_7fb3a40d8b562b550d3190c80607d70b)
         ;
 
         
     
     
-            var circle_marker_5b8ed4679e619d1a60953653d81d40d4 = L.circleMarker(
+            var circle_marker_2cdb7a3db3c703355ce32563040616e4 = L.circleMarker(
                 [47.14151, 9.52154],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.596599556143723, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
         
     
-        var popup_7c6e0ffaa53bbcba7364c610693c71cb = L.popup({
-  "maxWidth": "100%",
+        var popup_3d4ffe3efe95b269ec7d248ba5716f81 = L.popup({
+  "maxWidth": 260,
 });
 
         
             
-                var html_3cc77598c97177cecc23e91c9b23ff45 = $(`<div id="html_3cc77598c97177cecc23e91c9b23ff45" style="width: 100.0%; height: 100.0%;">Vaduz (LI)<br>Econ Viability: 0.42<br>Competition: 0.00<br>Score: 0.42</div>`)[0];
-                popup_7c6e0ffaa53bbcba7364c610693c71cb.setContent(html_3cc77598c97177cecc23e91c9b23ff45);
+                var html_377662a037ad8a256b3f092a77a8a10a = $(`<div id="html_377662a037ad8a256b3f092a77a8a10a" style="width: 100.0%; height: 100.0%;"><b>#3 Vaduz (LI)</b><br>Population: 5,197<br>Economic viability: 0.387<br>Stores within 50 km: 0<br>Expansion score: 0.387</div>`)[0];
+                popup_3d4ffe3efe95b269ec7d248ba5716f81.setContent(html_377662a037ad8a256b3f092a77a8a10a);
             
         
 
-        circle_marker_5b8ed4679e619d1a60953653d81d40d4.bindPopup(popup_7c6e0ffaa53bbcba7364c610693c71cb)
+        circle_marker_2cdb7a3db3c703355ce32563040616e4.bindPopup(popup_3d4ffe3efe95b269ec7d248ba5716f81)
         ;
 
         
     
     
-            var circle_marker_93a2ec42d46de3013a750a823bf0e8a5 = L.circleMarker(
+            var circle_marker_1c069d568ecdd9fadf0aa82153676149 = L.circleMarker(
                 [53.33306, -6.24889],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17.211131334936525, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
         
     
-        var popup_2f1b5feb17f3c394c76a0ade1476074b = L.popup({
-  "maxWidth": "100%",
+        var popup_21d95e96c155eca4755019d2d3f60f10 = L.popup({
+  "maxWidth": 260,
 });
 
         
             
-                var html_5a9281575db8e29aa34d780b3d415b80 = $(`<div id="html_5a9281575db8e29aa34d780b3d415b80" style="width: 100.0%; height: 100.0%;">Dublin (IE)<br>Econ Viability: 0.38<br>Competition: 0.00<br>Score: 0.38</div>`)[0];
-                popup_2f1b5feb17f3c394c76a0ade1476074b.setContent(html_5a9281575db8e29aa34d780b3d415b80);
+                var html_83f6966b30b96e2c4664f9c67aace083 = $(`<div id="html_83f6966b30b96e2c4664f9c67aace083" style="width: 100.0%; height: 100.0%;"><b>#4 Dublin (IE)</b><br>Population: 1,024,027<br>Economic viability: 0.374<br>Stores within 50 km: 0<br>Expansion score: 0.374</div>`)[0];
+                popup_21d95e96c155eca4755019d2d3f60f10.setContent(html_83f6966b30b96e2c4664f9c67aace083);
             
         
 
-        circle_marker_93a2ec42d46de3013a750a823bf0e8a5.bindPopup(popup_2f1b5feb17f3c394c76a0ade1476074b)
+        circle_marker_1c069d568ecdd9fadf0aa82153676149.bindPopup(popup_21d95e96c155eca4755019d2d3f60f10)
         ;
 
         
     
     
-            var circle_marker_1346e6d6236431cb55ea7cd2e279998c = L.circleMarker(
-                [59.91273, 10.74609],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
-        
-    
-        var popup_64267df6e210e078174da4ee1a79c67d = L.popup({
-  "maxWidth": "100%",
-});
-
-        
-            
-                var html_409dc00227da7d8a4d0830cc5986047a = $(`<div id="html_409dc00227da7d8a4d0830cc5986047a" style="width: 100.0%; height: 100.0%;">Oslo (NO)<br>Econ Viability: 0.38<br>Competition: 0.00<br>Score: 0.38</div>`)[0];
-                popup_64267df6e210e078174da4ee1a79c67d.setContent(html_409dc00227da7d8a4d0830cc5986047a);
-            
-        
-
-        circle_marker_1346e6d6236431cb55ea7cd2e279998c.bindPopup(popup_64267df6e210e078174da4ee1a79c67d)
-        ;
-
-        
-    
-    
-            var circle_marker_6f9dbbd3507c2aec8cbb521fcdc1f656 = L.circleMarker(
+            var circle_marker_96cb1490b03a11e6361da5291326f241 = L.circleMarker(
                 [49.61167, 6.13],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.19581564648598, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
         
     
-        var popup_bb6d3422d0d5df6d87c114b06252c331 = L.popup({
-  "maxWidth": "100%",
+        var popup_1d8239b8560d20d2d59284ba6658a974 = L.popup({
+  "maxWidth": 260,
 });
 
         
             
-                var html_7c19c2763cc0b2d01da4a8e480c5b075 = $(`<div id="html_7c19c2763cc0b2d01da4a8e480c5b075" style="width: 100.0%; height: 100.0%;">Luxembourg (LU)<br>Econ Viability: 0.37<br>Competition: 0.00<br>Score: 0.37</div>`)[0];
-                popup_bb6d3422d0d5df6d87c114b06252c331.setContent(html_7c19c2763cc0b2d01da4a8e480c5b075);
+                var html_01b7197e6715aece2b5ee75bd55fc518 = $(`<div id="html_01b7197e6715aece2b5ee75bd55fc518" style="width: 100.0%; height: 100.0%;"><b>#5 Luxembourg (LU)</b><br>Population: 76,684<br>Economic viability: 0.340<br>Stores within 50 km: 0<br>Expansion score: 0.340</div>`)[0];
+                popup_1d8239b8560d20d2d59284ba6658a974.setContent(html_01b7197e6715aece2b5ee75bd55fc518);
             
         
 
-        circle_marker_6f9dbbd3507c2aec8cbb521fcdc1f656.bindPopup(popup_bb6d3422d0d5df6d87c114b06252c331)
+        circle_marker_96cb1490b03a11e6361da5291326f241.bindPopup(popup_1d8239b8560d20d2d59284ba6658a974)
         ;
 
         
     
     
-            var circle_marker_90043367b3cbc5db3478965f7a9b5f55 = L.circleMarker(
-                [1.28967, 103.85007],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
-        
-    
-        var popup_b17a6aa2feca0ee30424321b26f21515 = L.popup({
-  "maxWidth": "100%",
-});
-
-        
-            
-                var html_08c1224c36f24259c204ca7ef72f3481 = $(`<div id="html_08c1224c36f24259c204ca7ef72f3481" style="width: 100.0%; height: 100.0%;">Singapore (SG)<br>Econ Viability: 0.36<br>Competition: 0.00<br>Score: 0.36</div>`)[0];
-                popup_b17a6aa2feca0ee30424321b26f21515.setContent(html_08c1224c36f24259c204ca7ef72f3481);
-            
-        
-
-        circle_marker_90043367b3cbc5db3478965f7a9b5f55.bindPopup(popup_b17a6aa2feca0ee30424321b26f21515)
-        ;
-
-        
-    
-    
-            var circle_marker_28e3de1445a22551ddcf8518c84add77 = L.circleMarker(
-                [60.39299, 5.32415],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
-        
-    
-        var popup_4aa94e0115350c23155a83de6501e94e = L.popup({
-  "maxWidth": "100%",
-});
-
-        
-            
-                var html_6311502727daf256b519f242a9379b48 = $(`<div id="html_6311502727daf256b519f242a9379b48" style="width: 100.0%; height: 100.0%;">Bergen (NO)<br>Econ Viability: 0.36<br>Competition: 0.00<br>Score: 0.36</div>`)[0];
-                popup_4aa94e0115350c23155a83de6501e94e.setContent(html_6311502727daf256b519f242a9379b48);
-            
-        
-
-        circle_marker_28e3de1445a22551ddcf8518c84add77.bindPopup(popup_4aa94e0115350c23155a83de6501e94e)
-        ;
-
-        
-    
-    
-            var circle_marker_78751a94574593424680813b3fdd6ca6 = L.circleMarker(
+            var circle_marker_0cce222bf831f595ec2fef0fbb30d522 = L.circleMarker(
                 [53.29026, -6.34151],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.157046894016926, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
         
     
-        var popup_4c30329c8a2149a924f81009e192122c = L.popup({
-  "maxWidth": "100%",
+        var popup_a0dfeb44dd8b00b0d057a18e32c57277 = L.popup({
+  "maxWidth": 260,
 });
 
         
             
-                var html_9f9021cb2bc344e23a09c344741b9d58 = $(`<div id="html_9f9021cb2bc344e23a09c344741b9d58" style="width: 100.0%; height: 100.0%;">South Dublin (IE)<br>Econ Viability: 0.35<br>Competition: 0.00<br>Score: 0.35</div>`)[0];
-                popup_4c30329c8a2149a924f81009e192122c.setContent(html_9f9021cb2bc344e23a09c344741b9d58);
+                var html_1e803721ee617ee16d207a4817e08f6d = $(`<div id="html_1e803721ee617ee16d207a4817e08f6d" style="width: 100.0%; height: 100.0%;"><b>#6 South Dublin (IE)</b><br>Population: 278,749<br>Economic viability: 0.339<br>Stores within 50 km: 0<br>Expansion score: 0.339</div>`)[0];
+                popup_a0dfeb44dd8b00b0d057a18e32c57277.setContent(html_1e803721ee617ee16d207a4817e08f6d);
             
         
 
-        circle_marker_78751a94574593424680813b3fdd6ca6.bindPopup(popup_4c30329c8a2149a924f81009e192122c)
+        circle_marker_0cce222bf831f595ec2fef0fbb30d522.bindPopup(popup_a0dfeb44dd8b00b0d057a18e32c57277)
         ;
 
         
     
     
-            var circle_marker_367e7c8a463790ff0fccac5d7f2d757b = L.circleMarker(
-                [63.43049, 10.39506],
-                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
-            ).addTo(map_f7e26bf43e359563ddc691bf32221964);
+            var circle_marker_7f6b9694a9547518bdac0bcbb45099c7 = L.circleMarker(
+                [51.89797, -8.47061],
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.848183850481417, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
         
     
-        var popup_8d4024a579d18a182861e3c954ea48b5 = L.popup({
-  "maxWidth": "100%",
+        var popup_472a5675bfd3ab25fd9dee187c89561d = L.popup({
+  "maxWidth": 260,
 });
 
         
             
-                var html_388426d84d7b180d048c45616a813880 = $(`<div id="html_388426d84d7b180d048c45616a813880" style="width: 100.0%; height: 100.0%;">Trondheim (NO)<br>Econ Viability: 0.34<br>Competition: 0.00<br>Score: 0.34</div>`)[0];
-                popup_8d4024a579d18a182861e3c954ea48b5.setContent(html_388426d84d7b180d048c45616a813880);
+                var html_d12ce756a4716d6621394f9e5cc4796c = $(`<div id="html_d12ce756a4716d6621394f9e5cc4796c" style="width: 100.0%; height: 100.0%;"><b>#7 Cork (IE)</b><br>Population: 190,384<br>Economic viability: 0.328<br>Stores within 50 km: 0<br>Expansion score: 0.328</div>`)[0];
+                popup_472a5675bfd3ab25fd9dee187c89561d.setContent(html_d12ce756a4716d6621394f9e5cc4796c);
             
         
 
-        circle_marker_367e7c8a463790ff0fccac5d7f2d757b.bindPopup(popup_8d4024a579d18a182861e3c954ea48b5)
+        circle_marker_7f6b9694a9547518bdac0bcbb45099c7.bindPopup(popup_472a5675bfd3ab25fd9dee187c89561d)
         ;
 
         
     
     
-            tile_layer_cd3353fac659798664bc1deb89341168.addTo(map_f7e26bf43e359563ddc691bf32221964);
+            var circle_marker_1c48e179ce4490f2180a347117c504ea = L.circleMarker(
+                [49.49583, 5.98056],
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.28989987802258, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
         
+    
+        var popup_38cef5ca1c5c250d0b9e5272591d29ed = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_1182cedfbe75443d7da4579cf1419068 = $(`<div id="html_1182cedfbe75443d7da4579cf1419068" style="width: 100.0%; height: 100.0%;"><b>#8 Esch-sur-Alzette (LU)</b><br>Population: 28,228<br>Economic viability: 0.310<br>Stores within 50 km: 0<br>Expansion score: 0.310</div>`)[0];
+                popup_38cef5ca1c5c250d0b9e5272591d29ed.setContent(html_1182cedfbe75443d7da4579cf1419068);
+            
+        
+
+        circle_marker_1c48e179ce4490f2180a347117c504ea.bindPopup(popup_38cef5ca1c5c250d0b9e5272591d29ed)
+        ;
+
+        
+    
+    
+            var circle_marker_6c46fb55184cb3bf76cb288b5a7b41df = L.circleMarker(
+                [52.66472, -8.62306],
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.2781169555766, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+        var popup_38cd5b3ec227063d79be6e2dd98c1c15 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_93eb2b548641770986f39383e46c078d = $(`<div id="html_93eb2b548641770986f39383e46c078d" style="width: 100.0%; height: 100.0%;"><b>#9 Limerick (IE)</b><br>Population: 94,192<br>Economic viability: 0.309<br>Stores within 50 km: 0<br>Expansion score: 0.309</div>`)[0];
+                popup_38cd5b3ec227063d79be6e2dd98c1c15.setContent(html_93eb2b548641770986f39383e46c078d);
+            
+        
+
+        circle_marker_6c46fb55184cb3bf76cb288b5a7b41df.bindPopup(popup_38cd5b3ec227063d79be6e2dd98c1c15)
+        ;
+
+        
+    
+    
+            var circle_marker_617ba1e2e385934ceab2a967d9c8feb8 = L.circleMarker(
+                [53.27245, -9.05095],
+                {"bubblingMouseEvents": true, "color": "crimson", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "crimson", "fillOpacity": 0.75, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 15.180083664641987, "stroke": true, "weight": 3}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+        var popup_43e6c7a79ccaeb93e97a0716d73a6ab0 = L.popup({
+  "maxWidth": 260,
+});
+
+        
+            
+                var html_faf755b6fff9f7b769ac05fcbb0ed29b = $(`<div id="html_faf755b6fff9f7b769ac05fcbb0ed29b" style="width: 100.0%; height: 100.0%;"><b>#10 Galway (IE)</b><br>Population: 83,456<br>Economic viability: 0.306<br>Stores within 50 km: 0<br>Expansion score: 0.306</div>`)[0];
+                popup_43e6c7a79ccaeb93e97a0716d73a6ab0.setContent(html_faf755b6fff9f7b769ac05fcbb0ed29b);
+            
+        
+
+        circle_marker_617ba1e2e385934ceab2a967d9c8feb8.bindPopup(popup_43e6c7a79ccaeb93e97a0716d73a6ab0)
+        ;
+
+        
+    
+    
+            var marker_6a3a538815be3f01f2e11f82d073c05d = L.marker(
+                [19.076, 72.8777],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_ea24e782f5bd2d274fc1d23a8b15928b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_6a3a538815be3f01f2e11f82d073c05d.bindTooltip(
+                `<div>
+                     Existing store 1: Mumbai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6a3a538815be3f01f2e11f82d073c05d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6a3a538815be3f01f2e11f82d073c05d.setIcon(icon_ea24e782f5bd2d274fc1d23a8b15928b);
+            
+    
+            var marker_350472ab29c96a385d19d23302be50d0 = L.marker(
+                [28.7041, 77.1025],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_8b71ad6129997289f6d993676bbc8073 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_350472ab29c96a385d19d23302be50d0.bindTooltip(
+                `<div>
+                     Existing store 2: Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_350472ab29c96a385d19d23302be50d0.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_350472ab29c96a385d19d23302be50d0.setIcon(icon_8b71ad6129997289f6d993676bbc8073);
+            
+    
+            var marker_c83ab99867aa0417a036ec0dff614322 = L.marker(
+                [12.9716, 77.5946],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_72358830071a84872742c64728af36bd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_c83ab99867aa0417a036ec0dff614322.bindTooltip(
+                `<div>
+                     Existing store 3: Bengaluru
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c83ab99867aa0417a036ec0dff614322.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c83ab99867aa0417a036ec0dff614322.setIcon(icon_72358830071a84872742c64728af36bd);
+            
+    
+            var marker_64e8dfb464037c15d2871cbbb6e831ea = L.marker(
+                [13.0827, 80.2707],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_6186817508001e2569d80c88054e33a9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_64e8dfb464037c15d2871cbbb6e831ea.bindTooltip(
+                `<div>
+                     Existing store 4: Chennai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_64e8dfb464037c15d2871cbbb6e831ea.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_64e8dfb464037c15d2871cbbb6e831ea.setIcon(icon_6186817508001e2569d80c88054e33a9);
+            
+    
+            var marker_8ac4ea795d055217f113278f0347e43a = L.marker(
+                [22.5726, 88.3639],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_d94bd61c30171ff092e04fce6710a82f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_8ac4ea795d055217f113278f0347e43a.bindTooltip(
+                `<div>
+                     Existing store 5: Kolkata
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8ac4ea795d055217f113278f0347e43a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8ac4ea795d055217f113278f0347e43a.setIcon(icon_d94bd61c30171ff092e04fce6710a82f);
+            
+    
+            var marker_e5276c530c42ce4269757e3950b92b6b = L.marker(
+                [17.385, 78.4867],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_e344f9f506290ce9030967c5e38debcf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_e5276c530c42ce4269757e3950b92b6b.bindTooltip(
+                `<div>
+                     Existing store 6: Hyderabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e5276c530c42ce4269757e3950b92b6b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e5276c530c42ce4269757e3950b92b6b.setIcon(icon_e344f9f506290ce9030967c5e38debcf);
+            
+    
+            var marker_e0c6523ebb7365e0fe3dc4942a855c35 = L.marker(
+                [40.7128, -74.006],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_f4852312d96e15c288ef6eaa96c67bdf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_e0c6523ebb7365e0fe3dc4942a855c35.bindTooltip(
+                `<div>
+                     Existing store 7: New York City
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_e0c6523ebb7365e0fe3dc4942a855c35.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_e0c6523ebb7365e0fe3dc4942a855c35.setIcon(icon_f4852312d96e15c288ef6eaa96c67bdf);
+            
+    
+            var marker_565978d0de715445d557c024329a5370 = L.marker(
+                [34.0522, -118.2437],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_00fad3311c36123c223ef394fdff490b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_565978d0de715445d557c024329a5370.bindTooltip(
+                `<div>
+                     Existing store 8: Los Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_565978d0de715445d557c024329a5370.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_565978d0de715445d557c024329a5370.setIcon(icon_00fad3311c36123c223ef394fdff490b);
+            
+    
+            var marker_6ecf17bdb4ab28400fe384c46516b88e = L.marker(
+                [51.5074, -0.1278],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_22ae5a90adf2638978703257f519096f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_6ecf17bdb4ab28400fe384c46516b88e.bindTooltip(
+                `<div>
+                     Existing store 9: London
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6ecf17bdb4ab28400fe384c46516b88e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6ecf17bdb4ab28400fe384c46516b88e.setIcon(icon_22ae5a90adf2638978703257f519096f);
+            
+    
+            var marker_d226139afb2453d1d2605947c6b83d83 = L.marker(
+                [35.6895, 139.6917],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_da8fdf508b5400138d56450c5cd1d696 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_d226139afb2453d1d2605947c6b83d83.bindTooltip(
+                `<div>
+                     Existing store 10: Tokyo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_d226139afb2453d1d2605947c6b83d83.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d226139afb2453d1d2605947c6b83d83.setIcon(icon_da8fdf508b5400138d56450c5cd1d696);
+            
+    
+            var marker_494579baf46789c46ecb90963b839878 = L.marker(
+                [-33.8688, 151.2093],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_8e2ffdcefe470d6027939573afc18ce1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_494579baf46789c46ecb90963b839878.bindTooltip(
+                `<div>
+                     Existing store 11: Sydney
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_494579baf46789c46ecb90963b839878.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_494579baf46789c46ecb90963b839878.setIcon(icon_8e2ffdcefe470d6027939573afc18ce1);
+            
+    
+            var marker_0ef6367714b8dc676b72cad566a479de = L.marker(
+                [48.8566, 2.3522],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_94aa411350e93bc73f2434bfc721dca0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_0ef6367714b8dc676b72cad566a479de.bindTooltip(
+                `<div>
+                     Existing store 12: Paris
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_0ef6367714b8dc676b72cad566a479de.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0ef6367714b8dc676b72cad566a479de.setIcon(icon_94aa411350e93bc73f2434bfc721dca0);
+            
+    
+            var marker_594894d9810bd5b96b3eaa31282e8fdc = L.marker(
+                [25.2048, 55.2708],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_2bf88b16f1ddab2d6b8ab33ee087df18 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_594894d9810bd5b96b3eaa31282e8fdc.bindTooltip(
+                `<div>
+                     Existing store 13: Dubai
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_594894d9810bd5b96b3eaa31282e8fdc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_594894d9810bd5b96b3eaa31282e8fdc.setIcon(icon_2bf88b16f1ddab2d6b8ab33ee087df18);
+            
+    
+            var marker_a122c0833b02e2db82e2f04023de3d6e = L.marker(
+                [1.3521, 103.8198],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_964b14607c96c5ab8b50c7719d6ebc60 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_a122c0833b02e2db82e2f04023de3d6e.bindTooltip(
+                `<div>
+                     Existing store 14: Singapore
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_a122c0833b02e2db82e2f04023de3d6e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a122c0833b02e2db82e2f04023de3d6e.setIcon(icon_964b14607c96c5ab8b50c7719d6ebc60);
+            
+    
+            var marker_edb458ebfb59e3068ecc9c53491bbe39 = L.marker(
+                [-23.5505, -46.6333],
+                {
+}
+            ).addTo(map_db88d18a9f6932d2c59f1e398c6951d7);
+        
+    
+            var icon_da24cf55996ec371e24fdca05cb38101 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "gray",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_edb458ebfb59e3068ecc9c53491bbe39.bindTooltip(
+                `<div>
+                     Existing store 15: São Paulo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_edb458ebfb59e3068ecc9c53491bbe39.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_edb458ebfb59e3068ecc9c53491bbe39.setIcon(icon_da24cf55996ec371e24fdca05cb38101);
+            
 </script>
 </html>

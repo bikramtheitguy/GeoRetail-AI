@@ -1,0 +1,10 @@
+check_id,check,severity,passed,detail
+C01,Every store lies within 25 km of a known city,Error,True,15 of 15 stores matched
+C02,Each store's nearest city is in the country stated for it,Warning,True,all stores agree
+C03,At least one city has a store nearby (competition is switched on),Error,True,1134 cities have at least one store within the catchment
+C04,Every city has a country code (Namibia's 'NA' is read as text),Error,True,0 cities without a country code
+C05,Every city maps to an ISO3 country code,Warning,True,0 cities without ISO3
+C06,"GDP per capita comes from the World Bank, not a filled-in median",Warning,False,"139 cities in 14 countries use the median: AX, BL, CK, EH, GF, GI, GP, KP, MQ, PM, RE, TW, VG, YT"
+C07,Scores lie between 0 and 1,Error,True,expansion_score 0.0000 to 0.6148
+C08,No duplicate city rows,Warning,True,0 duplicates
+C09,Latest GDP value is no more than 5 years old,Warning,False,"3 countries use older GDP: ER 2011, SS 2015, YE 2018"

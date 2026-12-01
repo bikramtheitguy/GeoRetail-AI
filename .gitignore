@@ -12,8 +12,16 @@ __pycache__/
 # ignore all files in data/…
 data/*
 
-# …except our two processed CSVs
+# …except the snapshot, input and output CSVs below
 !data/world_cities_updated.csv
 !data/cities_with_econ.csv
 !data/cities_final_ranked.csv
 !data/store_locations.csv
+!data/country_indicators.csv
+!data/metro_regions.csv
+# pytest
+.pytest_cache/
+
+# Streamlit agent skills (environment-specific links; never commit)
+.agents/
+.claude/
